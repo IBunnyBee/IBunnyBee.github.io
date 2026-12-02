@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunnyBee — Receipt Portfolio</title>
+<meta name="description" content="BunnyBee — full-stack Roblox game developer: game design, UI/UX, Luau, analytics, live ops.">
+<link rel="icon" href="img/ab974e06.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Space+Mono:wght@400;700&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Noto+Sans+JP:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#111}a:hover{color:#555}
+.tear-top{height:14px;background:linear-gradient(-45deg,#f4f4f2 7px,transparent 0),linear-gradient(45deg,#f4f4f2 7px,transparent 0);background-size:14px 14px;background-position:left bottom;background-repeat:repeat-x}
+.tear-bot{height:14px;background:linear-gradient(-135deg,#f4f4f2 7px,transparent 0),linear-gradient(135deg,#f4f4f2 7px,transparent 0);background-size:14px 14px;background-position:left top;background-repeat:repeat-x}
+.dash{display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;color:#111}
+.dash::before,.dash::after{content:"";flex:1;border-top:1.5px dashed #111}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'Space Mono',monospace;font-size:14px;color:#111}
+.dots{flex:1;border-bottom:1.5px dotted #888;transform:translateY(-4px)}
+.paper{position:relative;background-color:#f1f1ee;background-image:linear-gradient(rgba(246,246,243,.72),rgba(246,246,243,.72)),url(img/8643f84b.jpg),url(img/b3d61f5d.jpg);background-size:100% 100%,100% auto,100% auto;background-repeat:no-repeat,repeat-y,repeat-y;background-blend-mode:normal,multiply,multiply}
+.paper::after{content:"";position:absolute;inset:0;background:url(img/584791b4.jpg) center top/520px auto repeat;mix-blend-mode:multiply;opacity:.07;pointer-events:none}
+.ph{background-color:#1a1a1a;background-image:repeating-linear-gradient(45deg,#1a1a1a 0 3px,#3a3a3a 3px 4px)}
+.shot{filter:saturate(.62)}
+.nav a{color:#f4f4f2;text-decoration:none;padding:10px 2px;border-bottom:1.5px solid transparent}.nav a:hover{color:#fff;border-bottom-color:#f4f4f2}.nav a.on{border-bottom-color:#f4f4f2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#111;color:#f4f4f2 !important;text-decoration:none;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em}
+.btn-o{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:transparent;color:#111;border:1.5px solid #111;text-decoration:none;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em}
+.btn-o:hover{background:#111;color:#f4f4f2}
+@media (max-width:640px){
+.paper{padding:24px 16px 28px !important}
+nav[aria-label="Receipt menu"]{flex-wrap:wrap}
+nav[aria-label="Receipt menu"] a{flex:1 1 30% !important;border-left:0 !important;border-right:1.5px dashed #111;border-bottom:1.5px dashed #111}
+section[aria-label="UI showcase"],section[aria-label="Thumbnails"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+section[aria-label="Growth dashboards"]{grid-template-columns:1fr !important}
+h1{font-size:46px !important}
+div[aria-label="Intro"] p:first-child{font-size:26px !important}
+div[aria-label="Intro"] span{font-size:10px !important;padding:5px 3px !important}
+.row{font-size:12px}
+.nav span{gap:14px !important}
+}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 72px 20px 96px; display: flex; flex-direction: column; align-items: center; gap: 28px; background: #0a0a0a">
+
+  <nav class="nav" aria-label="Pages" style="width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #f4f4f2">
+    <a href="index.html" style="border: 0">BUNNYBEE ®</a>
+    <span style="display: flex; gap: 22px; flex-wrap: wrap"><a href="index.html" class="on">HOME</a><a href="ui.html">UI</a><a href="thumbnails.html">THUMBNAILS</a><a href="analytics.html">ANALYTICS</a><a href="code.html">CODE</a></span>
+  </nav>
+
+  <main style="width: 100%; max-width: 560px; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6))">
+    <div class="tear-top"></div>
+    <div class="paper" style="padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 20px; color: #111">
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <img src="img/ab974e06.png" alt="BunnyBee logo" style="width: 104px; height: auto; align-self: center; mix-blend-mode: multiply">
+      <nav aria-label="Receipt menu" style="display: flex; border: 1.5px solid #111; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em"><a href="index.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; background: #111; color: #f4f4f2;">HOME</a><a href="ui.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">UI</a><a href="thumbnails.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">THUMBNAILS</a><a href="analytics.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">ANALYTICS</a><a href="code.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">CODE</a></nav>
+        <div class="dash">EST. 2020</div>
+        <h1 style="margin: 4px 0; display: flex; justify-content: center"><img src="img/7eef7a98.png" alt="BunnyBee" style="width: 86%; height: auto; mix-blend-mode: multiply"></h1>
+        <a href="https://www.roblox.com/users/3543750788/profile" style="align-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: -6px; text-decoration: none; color: #111; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .1em">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1.5l2.6 2.1 3.3-.4 1.2 3.1 3.1 1.2-.4 3.3 2.1 2.6-2.1 2.6.4 3.3-3.1 1.2-1.2 3.1-3.3-.4L12 22.5l-2.6-2.1-3.3.4-1.2-3.1-3.1-1.2.4-3.3L.1 12.6l2.1-2.6-.4-3.3 3.1-1.2 1.2-3.1 3.3.4z" fill="#111"></path><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#f1f1ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          ROBLOX VERIFIED · iBunnyBee8 ↗
+        </a>
+        <div class="dash">ABOUT</div>
+        <div aria-label="Intro" style="display: flex; flex-direction: column; gap: 10px; margin-top: 2px">
+          <p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 92%; font-size: 30px; line-height: 1; letter-spacing: -.01em; text-align: left">FULL-STACK GAME DEV</p>
+          <p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.35; text-align: left; color: #222">Roblox games built end to end: code, UI and publishing, then data-driven growth after launch.</p>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+            <span style="border: 1.5px solid #111; padding: 5px 6px; text-align: center; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">6 YRS FULL-TIME</span>
+            <span style="border: 1.5px solid #111; padding: 5px 6px; text-align: center; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">250M+ VISITS</span>
+            <span style="border: 1.5px solid #111; padding: 5px 6px; text-align: center; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">ALL GENRES</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash">IDEA → LIVE GAME</div>
+
+      <section aria-label="Skills from idea to live game" style="position: relative; display: flex; flex-direction: column; gap: 18px; padding: 22px 0">
+        <span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 19px; border-left: 1.5px solid #111"></span>
+        <span aria-hidden="true" style="position: absolute; top: -3px; left: 16px; width: 7px; height: 7px; border-radius: 50%; background: #111"></span>
+        <span aria-hidden="true" style="position: absolute; bottom: -3px; left: 16px; width: 7px; height: 7px; border-radius: 50%; background: #111"></span>
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start">
+          <div style="display: flex; justify-content: center; padding-top: 3px"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: #111; position: relative; z-index: 1"></span></div>
+          <div style="display: flex; align-items: flex-start; gap: 8px">
+            <span aria-hidden="true" style="width: 22px; flex-shrink: 0; border-top: 1.5px solid #111; margin-top: 10px"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2">1. Design</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.35; color: #777">Game Design · UI / UX · Building · SFX</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start">
+          <div style="display: flex; justify-content: center; padding-top: 0px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #111; position: relative; z-index: 1"></span></div>
+          <div style="display: flex; align-items: flex-start; gap: 8px">
+            <span aria-hidden="true" style="width: 22px; flex-shrink: 0; border-top: 1.5px solid #111; margin-top: 10px"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2">2. Code</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.35; color: #777">Luau + Python · Game Architecture · Existing Codebases</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start">
+          <div style="display: flex; justify-content: center; padding-top: 5px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #111; position: relative; z-index: 1"></span></div>
+          <div style="display: flex; align-items: flex-start; gap: 8px">
+            <span aria-hidden="true" style="width: 22px; flex-shrink: 0; border-top: 1.5px solid #111; margin-top: 10px"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2">3. Launch</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.35; color: #777">Publishing · Thumbnails + Icons</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start">
+          <div style="display: flex; justify-content: center; padding-top: 2px"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #111; position: relative; z-index: 1"></span></div>
+          <div style="display: flex; align-items: flex-start; gap: 8px">
+            <span aria-hidden="true" style="width: 22px; flex-shrink: 0; border-top: 1.5px solid #111; margin-top: 10px"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2">4. Grow</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.35; color: #777">Analytics · Community Building</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start">
+          <div style="display: flex; justify-content: center; padding-top: 0px"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #111; position: relative; z-index: 1"></span></div>
+          <div style="display: flex; align-items: flex-start; gap: 8px">
+            <span aria-hidden="true" style="width: 22px; flex-shrink: 0; border-top: 1.5px solid #111; margin-top: 10px"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2">5. Live Ops</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.35; color: #777">Updates + Events · Maintenance · Taking Over Live Games</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dash">SHIPPED GAMES</div>
+
+      <section aria-label="Games" style="display: flex; flex-direction: column; gap: 4px">
+        <div class="row" style="font-size: 11px; color: #555; letter-spacing: .1em; padding-bottom: 8px"><span>ITEM / ROLE</span><span>VISITS</span></div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/c15cad24.jpg" alt="MAKEOVER SHOW thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">MAKEOVER SHOW</span><span class="dots"></span><span style="font-weight: 700">165M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · DEVELOPER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">UI · Programming · Analytics · Growth · Updates</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 962.9K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/603294ce.jpg" alt="LOOT UP! thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">LOOT UP!</span><span class="dots"></span><span style="font-weight: 700">41.1M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · CONTRIBUTOR</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Programming on an existing codebase</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 256.7K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/ee4f2cac.jpg" alt="WHERE AM I? thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">WHERE AM I?</span><span class="dots"></span><span style="font-weight: 700">17.1M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · OWNER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Built from scratch: everything but modelling, incl. UI + analytics</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 1.9K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/493eb8d6.jpg" alt="CHEAP TROLL TOWER thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">CHEAP TROLL TOWER</span><span class="dots"></span><span style="font-weight: 700">14.8M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · DEVELOPER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Programming · Updates</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 360.8K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/4e2e22ef.jpg" alt="SUPER POWER TYCOON thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">SUPER POWER TYCOON</span><span class="dots"></span><span style="font-weight: 700">5.2M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · OWNER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Programming · Updates</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · — MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/8d14a4fd.jpg" alt="SQUISHY WARRIORS thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">SQUISHY WARRIORS</span><span class="dots"></span><span style="font-weight: 700">4.3M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · OWNER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Character design · All programming · Analytics</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 49.4K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/7757a87a.jpg" alt="+1 STRENGTH PER PUNCH thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">+1 STRENGTH PER PUNCH</span><span class="dots"></span><span style="font-weight: 700">3.8M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · DEVELOPER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Scripting · Analytics · Thumbnails · Updates</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 52.1K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/015cdc4e.jpg" alt="SPILLBOUND thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">SPILLBOUND</span><span class="dots"></span><span style="font-weight: 700">1.5M</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · DEVELOPER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Programming · Analytics · Updates</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 2.1K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/45870b50.jpg" alt="BLADE LOOT RPG thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">BLADE LOOT RPG</span><span class="dots"></span><span style="font-weight: 700">LIVE</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · DEVELOPER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Programming · Analytics · Updates</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 1.8K MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/956a5e17.jpg" alt="SLIMEOUT thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">SLIMEOUT</span><span class="dots"></span><span style="font-weight: 700">LIVE</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · DEVELOPER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">All programming</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 673 MEMBERS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #9a9a96">
+              <img class="shot" src="img/b1215324.jpg" alt="MAKE A ROOM thumbnail" style="width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; display: block">
+            
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div class="row"><span style="font-weight: 700">MAKE A ROOM</span><span class="dots"></span><span style="font-weight: 700">IN DEV</span></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">QTY 1 · OWNER</span>
+              <span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #111">Everything · proof-of-concept game</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #444; letter-spacing: .1em">GROUP · 1 MEMBERS</span>
+            </div>
+          </div>
+        <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #555; margin-top: 8px">*VISITS AS OF OCTOBER 2026</span>
+      </section>
+
+      <div class="dash">FULL SKILL DEMO</div>
+
+      <section aria-label="Full skill demo" style="display: flex; flex-direction: column; gap: 10px">
+        <a href="https://www.roblox.com/games/92638207211972/Real-time-layered-co-drawing" class="row" style="text-decoration: none"><span>LAYERED CO-DRAWING ↗</span><span class="dots"></span><span>LIVE</span></a>
+        <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #555; margin-top: -6px">SHARED CANVAS · LAYERS · UNDO / REDO · SOLO OR DUO</span>
+      </section>
+
+      <div class="dash">CONTACT</div>
+
+      <section aria-label="Contact" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px"><b>DISCORD</b>  ibunnybee</span>
+          <button onclick="copyTxt(this,'ibunnybee')" style="min-height: 44px; padding: 0 18px; background: #111; color: #f4f4f2; border: 0; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .1em; cursor: pointer">COPY</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px"><b>EMAIL</b>  contactbunnybee@gmail.com</span>
+          <button onclick="copyTxt(this,'contactbunnybee@gmail.com')" style="min-height: 44px; padding: 0 18px; background: #111; color: #f4f4f2; border: 0; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .1em; cursor: pointer">COPY</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px"><b>ROBLOX</b>  iBunnyBee8</span>
+          <a class="btn" href="https://www.roblox.com/users/3543750788/profile">PROFILE ↗</a>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px"><b>GITHUB</b>  IBunnyBee</span>
+          <a class="btn" href="https://github.com/IBunnyBee">CODE ↗</a>
+        </div>
+      </section>
+
+      <p style="margin: 0; display: flex; justify-content: center"><img src="img/7eef7a98.png" alt="BunnyBee" style="width: 64%; height: auto; mix-blend-mode: multiply"></p>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <img src="img/3dc7351b.png" alt="QR code linking to ibunnybee.github.io" style="width: 110px; height: 110px; display: block; image-rendering: pixelated; mix-blend-mode: multiply">
+        <a href="https://ibunnybee.github.io" style="font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-decoration: none; color: #111">IBUNNYBEE.GITHUB.IO</a>
+      </div>
+    </div>
+    <div class="tear-bot"></div>
+  </main>
+
+  <p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9a9a9a; text-align: center">@IBUNNYBEE</p>
+</div>
+<script>function copyTxt(b,t){try{navigator.clipboard.writeText(t)}catch(e){}b.textContent="COPIED ✓";setTimeout(()=>b.textContent="COPY",1400)}</script>
+</body>
+</html>

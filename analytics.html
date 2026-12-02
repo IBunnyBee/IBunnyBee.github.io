@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunnyBee — Analytics</title>
+<meta name="description" content="BunnyBee — full-stack Roblox game developer: game design, UI/UX, Luau, analytics, live ops.">
+<link rel="icon" href="img/ab974e06.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Space+Mono:wght@400;700&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Noto+Sans+JP:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#111}a:hover{color:#555}
+.tear-top{height:14px;background:linear-gradient(-45deg,#f4f4f2 7px,transparent 0),linear-gradient(45deg,#f4f4f2 7px,transparent 0);background-size:14px 14px;background-position:left bottom;background-repeat:repeat-x}
+.tear-bot{height:14px;background:linear-gradient(-135deg,#f4f4f2 7px,transparent 0),linear-gradient(135deg,#f4f4f2 7px,transparent 0);background-size:14px 14px;background-position:left top;background-repeat:repeat-x}
+.dash{display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;color:#111}
+.dash::before,.dash::after{content:"";flex:1;border-top:1.5px dashed #111}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'Space Mono',monospace;font-size:14px;color:#111}
+.dots{flex:1;border-bottom:1.5px dotted #888;transform:translateY(-4px)}
+.paper{position:relative;background-color:#f1f1ee;background-image:linear-gradient(rgba(246,246,243,.72),rgba(246,246,243,.72)),url(img/8643f84b.jpg),url(img/b3d61f5d.jpg);background-size:100% 100%,100% auto,100% auto;background-repeat:no-repeat,repeat-y,repeat-y;background-blend-mode:normal,multiply,multiply}
+.paper::after{content:"";position:absolute;inset:0;background:url(img/584791b4.jpg) center top/520px auto repeat;mix-blend-mode:multiply;opacity:.07;pointer-events:none}
+.ph{background-color:#1a1a1a;background-image:repeating-linear-gradient(45deg,#1a1a1a 0 3px,#3a3a3a 3px 4px)}
+.shot{filter:saturate(.62)}
+.nav a{color:#f4f4f2;text-decoration:none;padding:10px 2px;border-bottom:1.5px solid transparent}.nav a:hover{color:#fff;border-bottom-color:#f4f4f2}.nav a.on{border-bottom-color:#f4f4f2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#111;color:#f4f4f2 !important;text-decoration:none;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em}
+.btn-o{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:transparent;color:#111;border:1.5px solid #111;text-decoration:none;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em}
+.btn-o:hover{background:#111;color:#f4f4f2}
+@media (max-width:640px){
+.paper{padding:24px 16px 28px !important}
+nav[aria-label="Receipt menu"]{flex-wrap:wrap}
+nav[aria-label="Receipt menu"] a{flex:1 1 30% !important;border-left:0 !important;border-right:1.5px dashed #111;border-bottom:1.5px dashed #111}
+section[aria-label="UI showcase"],section[aria-label="Thumbnails"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+section[aria-label="Growth dashboards"]{grid-template-columns:1fr !important}
+h1{font-size:46px !important}
+div[aria-label="Intro"] p:first-child{font-size:26px !important}
+div[aria-label="Intro"] span{font-size:10px !important;padding:5px 3px !important}
+.row{font-size:12px}
+.nav span{gap:14px !important}
+}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 72px 20px 96px; display: flex; flex-direction: column; align-items: center; gap: 28px; background: #0a0a0a">
+
+  <nav class="nav" aria-label="Pages" style="width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #f4f4f2">
+    <a href="index.html" style="border: 0">BUNNYBEE ®</a>
+    <span style="display: flex; gap: 22px; flex-wrap: wrap"><a href="index.html">HOME</a><a href="ui.html">UI</a><a href="thumbnails.html">THUMBNAILS</a><a href="analytics.html" class="on">ANALYTICS</a><a href="code.html">CODE</a></span>
+  </nav>
+
+  <main style="width: 100%; max-width: 760px; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6))">
+    <div class="tear-top"></div>
+    <div class="paper" style="padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 20px; color: #111">
+      <a href="index.html" style="align-self: center; display: block; width: 200px"><img src="img/7eef7a98.png" alt="BunnyBee home" style="width: 100%; height: auto; mix-blend-mode: multiply; display: block"></a>
+      <nav aria-label="Receipt menu" style="display: flex; border: 1.5px solid #111; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em"><a href="index.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111;">HOME</a><a href="ui.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">UI</a><a href="thumbnails.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">THUMBNAILS</a><a href="analytics.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; background: #111; color: #f4f4f2; border-left: 1.5px dashed #111;">ANALYTICS</a><a href="code.html" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #111; border-left: 1.5px dashed #111;">CODE</a></nav>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 80%; font-size: 64px; line-height: .9; letter-spacing: -.01em">ANALYTICS</h1>
+        <p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.35; color: #222">Every update measured: funnels, retention and revenue tracked, then used to decide what ships next.</p>
+      </div>
+      <div class="dash">GROWTH</div>
+      <section aria-label="Growth dashboards" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/77bb942a.jpg" alt="Monthly active users chart" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 11px; color: #555">MONTHLY ACTIVE USERS</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/ee5fddef.jpg" alt="Growth snapshot chart" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 11px; color: #555">GROWTH SNAPSHOT</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/2caa8551.jpg" alt="Daily active users chart" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 11px; color: #555">DAILY ACTIVE USERS</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/b2e138b2.jpg" alt="Retention by traffic source chart" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 11px; color: #555">RETENTION BY TRAFFIC SOURCE</figcaption>
+        </figure>
+      </section>
+      <div class="dash">HOW · FUNNELS + EVENTS</div>
+      <p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 15px; line-height: 1.35; color: #222">The custom events behind those graphs: where players go, what they fight and where they stop, used to decide what to change next.</p>
+      <section aria-label="Funnels and custom events" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/939b0031.jpg" alt="Zone progression chart" style="width: 100%; aspect-ratio: 4 / 5; object-fit: contain; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 10px; color: #555">ZONE PROGRESSION</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/6f798c9f.jpg" alt="Kill share by enemy chart" style="width: 100%; aspect-ratio: 4 / 5; object-fit: contain; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 10px; color: #555">KILL SHARE BY ENEMY</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <img src="img/61592bc7.jpg" alt="Kills per enemy type chart" style="width: 100%; aspect-ratio: 4 / 5; object-fit: contain; object-position: top left; background: #121214; display: block">
+          <figcaption style="font-family: 'Space Mono', monospace; font-size: 10px; color: #555">KILLS PER ENEMY TYPE</figcaption>
+        </figure>
+      </section>
+    </div>
+    <div class="tear-bot"></div>
+  </main>
+</div>
+</body>
+</html>
